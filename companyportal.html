@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gotcha! | pay.com.au</title>
+<style>
+  :root { --blue:#3866AF; --ink:#414141; --soft:#f3f6fb; --line:#e3e8f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--soft); color:var(--ink); font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .bar { height:6px; background:var(--blue); }
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  header .in { max-width:680px; margin:0 auto; padding:18px 24px; }
+  header img { height:40px; width:auto; display:block; }
+  main { max-width:680px; margin:32px auto 48px; padding:0 24px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:36px 32px; box-shadow:0 2px 10px rgba(56,102,175,.08); }
+  .tag { display:inline-block; background:#e8f0fb; color:var(--blue); padding:5px 12px; border-radius:999px; font-size:13px; font-weight:700; letter-spacing:.02em; margin-bottom:16px; }
+  h1 { font-size:28px; line-height:1.2; margin:0 0 12px; color:var(--ink); }
+  h2 { font-size:17px; margin:30px 0 10px; color:var(--blue); }
+  p, li { font-size:16px; line-height:1.6; margin:0 0 12px; }
+  ul { margin:0; padding-left:20px; }
+  li { margin-bottom:8px; }
+  .note { margin-top:28px; padding:16px 18px; background:var(--soft); border-left:4px solid var(--blue); border-radius:6px; font-size:15px; }
+  footer { text-align:center; color:#7a8494; font-size:13px; padding:0 24px 32px; }
+
+  @keyframes rise { from { opacity:0; transform:translateY(16px);} to { opacity:1; transform:none;} }
+  @keyframes pop { 0% { opacity:0; transform:scale(.6);} 60% { opacity:1; transform:scale(1.08);} 100% { transform:scale(1);} }
+  @keyframes wiggle { 0%,100% { transform:rotate(0);} 20% { transform:rotate(-16deg);} 40% { transform:rotate(12deg);} 60% { transform:rotate(-8deg);} 80% { transform:rotate(4deg);} }
+  @keyframes fall { 0% { transform:translateY(-110vh) rotate(0); opacity:1;} 100% { transform:translateY(105vh) rotate(540deg); opacity:.9;} }
+  .card { animation: rise .6s ease-out both; }
+  .tag { animation: pop .5s .25s ease-out both; }
+  h1 .hook { display:inline-block; transform-origin:50% 0; animation: wiggle 1.2s .7s ease-in-out 2; }
+  h1 .gotcha { display:inline-block; animation: pop .55s .4s ease-out both; }
+  .card p, .card h2, .card ul, .note { animation: rise .6s ease-out both; }
+  .card p:nth-of-type(1) { animation-delay:.5s; } .card p:nth-of-type(2) { animation-delay:.65s; }
+  .card h2:nth-of-type(1), .card ul:nth-of-type(1) { animation-delay:.8s; }
+  .card h2:nth-of-type(2), .card ul:nth-of-type(2) { animation-delay:.95s; }
+  .note { animation-delay:1.1s; }
+  .confetti { position:fixed; top:0; width:10px; height:14px; border-radius:2px; pointer-events:none; animation: fall linear 1 both; z-index:5; }
+  @media (prefers-reduced-motion: reduce) { *, .confetti { animation:none !important; } .confetti { display:none; } }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<header><div class="in"><img src="data:image/png;base64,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" alt="pay.com.au"></div></header>
+<main>
+  <div class="card">
+    <span class="tag">Friendly test. No harm done.</span>
+    <h1><span class="gotcha">Gotcha!</span> <span class="hook">🎣</span> That was a security test.</h1>
+    <p>You just clicked a link in a phishing simulation, run by Pay's security team and authorised by Dee Kulkarni, CTO. Nothing was installed. Nothing is wrong. You've simply been caught, fair and square.</p>
+    <p>Good news: we recorded only that the link was opened. Nothing else. And you're in good company, because these emails catch smart people every day. That's exactly why we test.</p>
+
+    <h2>How to spot it next time</h2>
+    <ul>
+      <li><strong>Unusual sender address.</strong> The email came from a personal Gmail address, not a pay.com.au address.</li>
+      <li><strong>Urgency.</strong> It asked you to act today.</li>
+      <li><strong>Software install request.</strong> Security software is never installed from a link in an email.</li>
+    </ul>
+
+    <h2>Spot something dodgy? Flip it.</h2>
+    <ul>
+      <li>Don't click or install anything.</li>
+      <li>Check with the person through a channel you already trust, such as a call or message.</li>
+      <li>Forward it to <strong>security@pay.com.au</strong>.</li>
+    </ul>
+
+    <div class="note">Thanks for being a good sport and helping keep Pay secure. Questions about this test? Contact the Pay Cyber Security team.</div>
+  </div>
+</main>
+<footer>pay.com.au security awareness</footer>
+<script>
+(function(){
+  try {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var colors=['#3866AF','#6BB1D9','#414141','#F4B942','#E8F0FB'];
+    for (var i=0;i<36;i++){
+      var c=document.createElement('div'); c.className='confetti';
+      c.style.left=Math.random()*100+'vw';
+      c.style.background=colors[i%colors.length];
+      c.style.animationDuration=(2.6+Math.random()*2.2)+'s';
+      c.style.animationDelay=(0.3+Math.random()*1.4)+'s';
+      document.body.appendChild(c);
+      setTimeout(function(el){ return function(){ el.remove(); }; }(c), 7000);
+    }
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>
